@@ -303,27 +303,96 @@
         padding: 4px 10px; border-radius: 4px;
       }
 
-.cs-card-stats {
-        display: flex; gap: 0; margin-bottom: 12px;
-        border: 1px solid rgba(100,0,0,.2); border-radius: 8px; overflow: hidden;
+      .cs-card-stats {
+        display: flex;
+        gap: 0;
+        margin-bottom: 12px;
+        border: 1px solid rgba(100,0,0,.2);
+        border-radius: 8px;
+        overflow: hidden;
+        align-items: stretch;
       }
       .cs-card-stat {
-        flex: 1; padding: 12px 20px;
+        flex: 1 1 0px;
+        min-width: 0;
+        padding: 16px 20px;
         border-right: 1px solid rgba(100,0,0,.2);
-        display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        box-sizing: border-box;
       }
       .cs-card-stat:last-child { border-right: none; }
-      .cs-card-num { font-size: 1.2rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.02em; }
-      .cs-card-label { font-size: .7rem; color: rgba(255,255,255,.4); line-height: 1.4; display: flex; align-items: center; }
+      .cs-card-num {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.2;
+        letter-spacing: -.02em;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        white-space: nowrap;
+      }
+      .cs-card-label {
+        font-size: .7rem;
+        color: rgba(255,255,255,.4);
+        line-height: 1.45;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
 
       .cs-card-body { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
       .cs-card-body p { font-size: .9rem; color: rgba(255,255,255,.6); line-height: 1.75; text-align: justify; }
       .cs-card-body p strong { color: rgba(255,255,255,.85); font-weight: 600; }
 
-@media (max-width: 640px) {
-        .cs-card-stats { flex-direction: column; gap: 0; }
-        .cs-card-stat { border-right: none; border-bottom: 1px solid rgba(100,0,0,.2); padding: 12px 20px; }
-        .cs-card-stat:last-child { border-bottom: none; }
+      @media (max-width: 800px) and (min-width: 541px) {
+        .cs-card-stats {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0;
+        }
+        .cs-card-stat {
+          border-right: 1px solid rgba(100,0,0,.2);
+          border-bottom: 1px solid rgba(100,0,0,.2);
+          padding: 16px 20px;
+        }
+        .cs-card-stat:nth-child(2n) {
+          border-right: none;
+        }
+        .cs-card-stat:last-child:nth-child(odd) {
+          grid-column: span 2;
+          border-right: none;
+          border-bottom: none;
+        }
+        .cs-card-stat:nth-last-child(2):nth-child(odd),
+        .cs-card-stat:last-child:nth-child(even) {
+          border-bottom: none;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .cs-card-stats {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+        }
+        .cs-card-stat {
+          border-right: none;
+          border-bottom: 1px solid rgba(100,0,0,.2);
+          padding: 14px 20px;
+          width: 100%;
+        }
+        .cs-card-stat:last-child {
+          border-bottom: none;
+        }
       }
 
       #testimonials { padding-top: 40px; padding-bottom: 60px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; }
