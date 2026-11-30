@@ -158,105 +158,163 @@
       #how-it-works, #proof, #testimonials, #about, #contact, footer { background: #120606; position: relative; }
       #how-it-works { padding-top: 40px; padding-bottom: 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; }
 
-      /* ”€”€ HOW IT WORKS ”€”€ */
-
+      /* ── HOW IT WORKS ── */
       .hiw-inner { max-width: 960px; margin: 0 auto; width: 100%; }
 
       .hiw-header {
-        padding-bottom: 10px; margin-bottom: 16px;
-        border-bottom: 1px solid rgba(100,0,0,.2);
+        border-bottom: 1px solid rgba(100,0,0,.22);
+        padding-bottom: 24px;
+        margin-bottom: 32px;
       }
       .hiw-eyebrow {
-        display: inline-block; font-size: 10px; font-weight: 700;
-        letter-spacing: .25em; text-transform: uppercase;
-        color: rgba(255,255,255,.4); margin-bottom: 6px;
+        display: inline-block; font-size: 11px; font-weight: 700;
+        letter-spacing: .2em; text-transform: uppercase;
+        color: rgba(255,255,255,.4); margin-bottom: 10px;
       }
-      .hiw-subhead { font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; font-weight: 700; line-height: 1.3; }
-
-      /* ”€”€ Horizontal stepper bar ”€”€ */
-      .hiw-stepper {
-        display: flex;
-        align-items: stretch;
-        gap: 0;
-        margin-bottom: 0;
-        border-bottom: 1px solid rgba(100,0,0,.3);
-        overflow-x: auto;
-        scrollbar-width: none;
+      .hiw-headline {
+        font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+        font-weight: 700; color: #fff;
+        line-height: 1.25; letter-spacing: -.02em;
+        margin-bottom: 10px;
       }
-      .hiw-stepper::-webkit-scrollbar { display: none; }
+      .hiw-subhead {
+        font-size: .95rem; color: rgba(255,255,255,.55);
+        line-height: 1.65; max-width: 640px;
+      }
 
-      .hiw-step {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 8px 6px;
-        cursor: pointer;
-        border-bottom: 2px solid transparent;
-        margin-bottom: -1px;
-        transition: border-color .2s, background .2s;
-        position: relative;
+      /* ── Modern 2-Column Process Grid ── */
+      .hiw-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .hiw-card {
+        background: rgba(44,10,10,.22);
+        border: 1px solid rgba(100,0,0,.22);
+        border-radius: 8px;
+        padding: 24px 26px;
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        transition: border-color .25s, background .25s, transform .25s;
+        box-sizing: border-box;
       }
-      .hiw-step:hover { background: rgba(100,0,0,.08); }
-      .hiw-step.active { border-bottom-color: #6b0000; background: rgba(100,0,0,.12); }
+      .hiw-card:hover {
+        border-color: rgba(100,0,0,.45);
+        background: rgba(44,10,10,.32);
+        transform: translateY(-2px);
+      }
 
-      .hiw-step-num {
-        display: block;
-        font-size: 9px; font-weight: 700; letter-spacing: .12em;
+      .hiw-card-full {
+        grid-column: 1 / -1;
+      }
+
+      .hiw-card-body-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hiw-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 2px;
+      }
+
+      .hiw-card-num {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .15em;
         color: rgba(255,255,255,.3);
-        margin-bottom: 4px;
-        white-space: nowrap;
       }
-      .hiw-step.active .hiw-step-num { color: #fff; }
 
-      .hiw-step-label {
-        font-size: .68rem; color: rgba(255,255,255,.4);
-        font-weight: 500;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        line-height: 1.3;
-        height: 2.6em;
-      }
-      .hiw-step.active .hiw-step-label { color: #fff; font-weight: 600; }
-
-      /* ”€”€ Detail panel ”€”€ */
-      .hiw-detail {
-        background: rgba(44,10,10,.25);
-        border: 1px solid rgba(100,0,0,.25);
-        border-top: none;
-        border-radius: 0 0 8px 8px;
-        padding: 28px 36px;
-        display: flex; flex-direction: column; gap: 10px;
-      }
-      .hiw-counter { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: rgba(255,255,255,.35); text-transform: uppercase; }
-      .hiw-title { font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700; color: #fff; line-height: 1.2; }
-      .hiw-body { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.75; max-width: 640px; text-align: justify; }
-      .hiw-outcome {
-        font-size: .82rem; color: rgba(255,255,255,.6);
-        border-left: 2px solid #6b0000;
-        padding-left: 12px; line-height: 1.6;
-      }
-      .hiw-outcome strong { color: rgba(255,255,255,.85); }
-      .hiw-nav { display: flex; gap: 10px; padding-top: 2px; }
-      .hiw-btn {
-        display: inline-flex; align-items: center; justify-content: center;
-        padding: 5px 12px; background: transparent;
-        border: 1px solid rgba(100,0,0,.4);
-        color: rgba(255,255,255,.75); font-size: 10px; font-weight: 700;
-        letter-spacing: .12em; text-transform: uppercase;
-        cursor: pointer; transition: all .2s; font-family: inherit;
+      .hiw-card-tag {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: rgba(255,160,160,.7);
+        border: 1px solid rgba(100,0,0,.3);
+        padding: 3px 8px;
         border-radius: 4px;
+        background: rgba(100,0,0,.1);
       }
-      .hiw-btn:hover { border-color: #6b0000; color: #fff; background: rgba(100,0,0,.15); }
-      .hiw-btn:disabled { opacity: .2; cursor: default; }
 
-      @media (max-width: 640px) {
-        .hiw-step { min-width: 70px; padding: 10px 8px; }
-        .hiw-step-label { display: none; }
-        .hiw-detail { padding: 12px 12px; }
+      .hiw-card-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.3;
+        margin: 0;
+      }
+
+      .hiw-card-desc {
+        font-size: .88rem;
+        color: rgba(255,255,255,.62);
+        line-height: 1.7;
+        margin: 0;
+        text-align: justify;
+      }
+
+      .hiw-card-outcome {
+        border-top: 1px solid rgba(100,0,0,.18);
+        padding-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .hiw-outcome-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.75);
+      }
+
+      .hiw-outcome-badge svg {
+        color: #e88080;
+      }
+
+      .hiw-outcome-text {
+        font-size: .82rem;
+        color: rgba(255,255,255,.5);
+        line-height: 1.55;
+        margin: 0;
+      }
+
+      @media (min-width: 768px) {
+        .hiw-card-full {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+          align-items: center;
+        }
+        .hiw-card-full .hiw-card-outcome {
+          border-top: none;
+          border-left: 1px solid rgba(100,0,0,.22);
+          padding-top: 0;
+          padding-left: 28px;
+          height: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .hiw-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .hiw-card {
+          padding: 20px 20px;
+        }
       }
 
       /* ”€”€ PROOF / CASE STUDIES ”€”€ */
@@ -636,54 +694,147 @@
         <div class="hiw-inner">
 
           <div class="hiw-header">
-            <span class="hiw-eyebrow">The process</span>
-            
-            <p class="hiw-subhead">From "who are you, really?"<br>to "why is everyone messaging me?"</p>
+            <span class="hiw-eyebrow">The Process</span>
+            <h2 class="hiw-headline">How we build and scale your personal brand.</h2>
+            <p class="hiw-subhead">A battle-tested 7-step roadmap from initial brand audit to consistent inbound leads &mdash; handled end-to-end so you never have to guess what to post.</p>
           </div>
 
-          <!-- Horizontal stepper tabs -->
-          <div class="hiw-stepper">
-            <div class="hiw-step active" data-step="0" title="Discovery & brand audit">
-              <span class="hiw-step-num">01</span>
-              <span class="hiw-step-label">Discovery &amp; brand audit</span>
-            </div>
-            <div class="hiw-step" data-step="1" title="Audience & competitor research">
-              <span class="hiw-step-num">02</span>
-              <span class="hiw-step-label">Audience &amp; competitor research</span>
-            </div>
-            <div class="hiw-step" data-step="2" title="Strategy development">
-              <span class="hiw-step-num">03</span>
-              <span class="hiw-step-label">Strategy development</span>
-            </div>
-            <div class="hiw-step" data-step="3" title="Pillars & creative direction">
-              <span class="hiw-step-num">04</span>
-              <span class="hiw-step-label">Pillars &amp; creative direction</span>
-            </div>
-            <div class="hiw-step" data-step="4" title="Content production">
-              <span class="hiw-step-num">05</span>
-              <span class="hiw-step-label">Content production</span>
-            </div>
-            <div class="hiw-step" data-step="5" title="Publishing & management">
-              <span class="hiw-step-num">06</span>
-              <span class="hiw-step-label">Publishing &amp; management</span>
-            </div>
-            <div class="hiw-step" data-step="6" title="Analysis & optimisation">
-              <span class="hiw-step-num">07</span>
-              <span class="hiw-step-label">Analysis &amp; optimisation</span>
-            </div>
-          </div>
+          <div class="hiw-grid">
 
-          <!-- Detail panel below stepper -->
-          <div class="hiw-detail">
-            <p class="hiw-counter">STEP <span id="hiw-current">01</span> OF 07</p>
-            <h3 class="hiw-title" id="hiw-title">Discovery &amp; Brand Audit</h3>
-            <p class="hiw-body" id="hiw-body">I learn how you think and speak, then audit where you stand today: headline, bio, positioning, recent posts and what's actually landing.</p>
-            <p class="hiw-outcome" id="hiw-outcome"><strong>Outcome:</strong> A clear picture of the gap between how you're seen and how you should be.</p>
-            <div class="hiw-nav">
-              <button class="hiw-btn" id="hiw-prev" onclick="hiwNav(-1)">&#8592; Prev</button>
-              <button class="hiw-btn" id="hiw-next" onclick="hiwNav(1)">Next &#8594;</button>
+            <!-- Step 01 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">01</span>
+                  <span class="hiw-card-tag">Phase 1 · Foundation</span>
+                </div>
+                <h3 class="hiw-card-title">Discovery &amp; Brand Audit</h3>
+                <p class="hiw-card-desc">I learn how you think, write, and speak, then audit where you stand today: profile positioning, past content performance, and what is actually landing with your network.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A crystal-clear audit mapping the gap between how you're currently seen and where your authority should be.</p>
+              </div>
             </div>
-          </div>
+
+            <!-- Step 02 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">02</span>
+                  <span class="hiw-card-tag">Phase 1 · Foundation</span>
+                </div>
+                <h3 class="hiw-card-title">Audience &amp; Competitor Intelligence</h3>
+                <p class="hiw-card-desc">I map exactly who you need to reach &mdash; founders, buyers, or industry peers &mdash; and analyze what competitors in your niche are doing so we can exploit open gaps.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A defined ideal audience profile and an uncontested positioning angle you can own.</p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">03</span>
+                  <span class="hiw-card-tag">Phase 2 · Strategy</span>
+                </div>
+                <h3 class="hiw-card-title">90-Day Strategic Roadmap</h3>
+                <p class="hiw-card-desc">Using our audit findings, I build a custom 90-day content playbook with measurable milestones, high-converting messaging hierarchy, and platform priorities.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A written, actionable strategy document you can reference at every growth decision.</p>
+              </div>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">04</span>
+                  <span class="hiw-card-tag">Phase 2 · Strategy</span>
+                </div>
+                <h3 class="hiw-card-title">Pillars &amp; Creative Direction</h3>
+                <p class="hiw-card-desc">We establish 3&ndash;5 core content pillars balancing high-trust authority, personal perspective, and industry value &mdash; setting unmistakable tonal and visual rules.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A cohesive signature style your target audience recognizes instantly in the feed.</p>
+              </div>
+            </div>
+
+            <!-- Step 05 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">05</span>
+                  <span class="hiw-card-tag">Phase 3 · Execution</span>
+                </div>
+                <h3 class="hiw-card-title">Full-Stack Content Production</h3>
+                <p class="hiw-card-desc">I write, design, and format every single post &mdash; long-form text, carousels, and graphics &mdash; prepared in advance so publishing is never reactive or rushed.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A complete content bank scheduled ahead of time, reviewed and approved by you.</p>
+              </div>
+            </div>
+
+            <!-- Step 06 -->
+            <div class="hiw-card">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">06</span>
+                  <span class="hiw-card-tag">Phase 3 · Execution</span>
+                </div>
+                <h3 class="hiw-card-title">Publishing &amp; Community Nurturing</h3>
+                <p class="hiw-card-desc">Posts go live at high-engagement windows. I monitor inbound comments, spark conversations with key accounts, and maintain daily platform momentum.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">A consistently active personal brand that builds credibility without you lifting a finger.</p>
+              </div>
+            </div>
+
+            <!-- Step 07 (Full Width) -->
+            <div class="hiw-card hiw-card-full">
+              <div class="hiw-card-body-wrap">
+                <div class="hiw-card-top">
+                  <span class="hiw-card-num">07</span>
+                  <span class="hiw-card-tag">Continuous Optimization</span>
+                </div>
+                <h3 class="hiw-card-title">Ongoing Analysis &amp; Compounding Growth</h3>
+                <p class="hiw-card-desc">Monthly reporting examining reach, profile visits, follower velocity, and qualitative lead quality. What moves the needle gets scaled; what doesn't gets trimmed.</p>
+              </div>
+              <div class="hiw-card-outcome">
+                <div class="hiw-outcome-badge">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>Key Outcome</span>
+                </div>
+                <p class="hiw-outcome-text">An agile strategy that sharpens every month, compounding audience loyalty and inbound pipeline.</p>
+              </div>
+            </div>
+
+          </div><!-- /.hiw-grid -->
 
         </div><!-- /.hiw-inner -->
       </section>
@@ -992,71 +1143,7 @@
       }, { threshold: 0.4 });
       sections.forEach(s => observer.observe(s));
 
-      // How It Works interactive steps
-      const hiwSteps = [
-        {
-          title: 'Discovery &amp; Brand Audit',
-          body:  'I learn how you think and speak, then audit where you stand today: headline, bio, positioning, recent posts and what\'s actually landing.',
-          outcome: 'A clear picture of the gap between how you\'re seen and how you should be.'
-        },
-        {
-          title: 'Audience &amp; Competitor Research',
-          body:  'I map exactly who you\'re trying to reach, what they care about, and what your competitors are doing so we can out-position them.',
-          outcome: 'A defined target audience profile and a competitor gap you can own.'
-        },
-        {
-          title: 'Strategy Development',
-          body:  'Using the audit and research, I build a 90-day content strategy with clear goals, messaging hierarchy and channel priorities.',
-          outcome: 'A written strategy doc you can refer back to at every decision point.'
-        },
-        {
-          title: 'Pillars &amp; Creative Direction',
-          body:  'We define 3"“5 content pillars that balance authority, personality and value "” then set the visual and tonal rules for every piece.',
-          outcome: 'A content system your audience recognises instantly.'
-        },
-        {
-          title: 'Content Production',
-          body:  'I write, design and format every post "” captions, carousels, graphics "” batched in advance so publishing is never rushed.',
-          outcome: 'A full content bank ready to go, reviewed and approved by you.'
-        },
-        {
-          title: 'Publishing &amp; Management',
-          body:  'Posts go out on the optimal schedule. I monitor comments, engage with your audience and keep the momentum going daily.',
-          outcome: 'A consistently active presence that builds trust without you lifting a finger.'
-        },
-        {
-          title: 'Analysis &amp; Optimisation',
-          body:  'Monthly reporting on reach, impressions, engagement and follower growth. What\'s working gets scaled; what isn\'t gets cut.',
-          outcome: 'A strategy that gets sharper every single month.'
-        }
-      ];
-
-      let hiwCurrent = 0;
-
-      function hiwNav(dir) {
-        hiwCurrent = Math.max(0, Math.min(hiwSteps.length - 1, hiwCurrent + dir));
-        hiwRender();
-      }
-
-      function hiwRender() {
-        const s = hiwSteps[hiwCurrent];
-        document.getElementById('hiw-current').textContent = String(hiwCurrent + 1).padStart(2, '0');
-        document.getElementById('hiw-title').innerHTML = s.title;
-        document.getElementById('hiw-body').textContent = s.body;
-        document.getElementById('hiw-outcome').innerHTML = '<strong>Outcome:</strong> ' + s.outcome;
-        document.getElementById('hiw-prev').disabled = hiwCurrent === 0;
-        document.getElementById('hiw-next').disabled = hiwCurrent === hiwSteps.length - 1;
-        document.querySelectorAll('.hiw-step').forEach((el, i) => {
-          el.classList.toggle('active', i === hiwCurrent);
-        });
-      }
-
-      document.querySelectorAll('.hiw-step').forEach((el, i) => {
-        el.addEventListener('click', () => { hiwCurrent = i; hiwRender(); });
-      });
-
-      hiwRender();
-    </script>
+      </script>
 
   </body>
 </html>
