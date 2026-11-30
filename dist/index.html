@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -155,8 +155,8 @@
       .btn-secondary:hover { border-color: #6b0000; color: #fff; transform: translateY(-1px); }
 
       /* ”€”€ sections below home get a solid bg so canvas doesn't bleed through ”€”€ */
-#how-it-works { background: #1a0003; position: relative; padding-top: 40px; padding-bottom: 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; }
-#proof, #testimonials, #about, #contact, footer { background: #120606; position: relative; }
+      #how-it-works, #proof, #testimonials, #about, #contact, footer { background: #120606; position: relative; }
+      #how-it-works { padding-top: 40px; padding-bottom: 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; }
 
       /* ”€”€ HOW IT WORKS ”€”€ */
 
@@ -169,7 +169,7 @@
       .hiw-eyebrow {
         display: inline-block; font-size: 10px; font-weight: 700;
         letter-spacing: .25em; text-transform: uppercase;
-        color: rgba(255,160,160,.4); margin-bottom: 6px;
+        color: rgba(255,255,255,.4); margin-bottom: 6px;
       }
       .hiw-subhead { font-size: clamp(1rem, 2vw, 1.3rem); color: #ffffff; font-weight: 700; line-height: 1.3; }
 
@@ -199,16 +199,16 @@
         justify-content: flex-start;
       }
       .hiw-step:hover { background: rgba(100,0,0,.08); }
-      .hiw-step.active { border-bottom-color: #6b0000; background: rgba(100,0,0,.1); }
+      .hiw-step.active { border-bottom-color: #6b0000; background: rgba(100,0,0,.12); }
 
       .hiw-step-num {
         display: block;
         font-size: 9px; font-weight: 700; letter-spacing: .12em;
-        color: rgba(255,160,160,.4);
+        color: rgba(255,255,255,.3);
         margin-bottom: 4px;
         white-space: nowrap;
       }
-      .hiw-step.active .hiw-step-num { color: #e88080; }
+      .hiw-step.active .hiw-step-num { color: #fff; }
 
       .hiw-step-label {
         font-size: .68rem; color: rgba(255,255,255,.4);
@@ -224,28 +224,28 @@
 
       /* ”€”€ Detail panel ”€”€ */
       .hiw-detail {
-        background: #1e0808;
+        background: rgba(44,10,10,.25);
         border: 1px solid rgba(100,0,0,.25);
         border-top: none;
         border-radius: 0 0 8px 8px;
         padding: 28px 36px;
         display: flex; flex-direction: column; gap: 10px;
       }
-      .hiw-counter { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: rgba(200,80,80,.35); text-transform: uppercase; }
+      .hiw-counter { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: rgba(255,255,255,.35); text-transform: uppercase; }
       .hiw-title { font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700; color: #fff; line-height: 1.2; }
       .hiw-body { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.75; max-width: 640px; text-align: justify; }
       .hiw-outcome {
-        font-size: .82rem; color: rgba(220,140,140,.5);
-        border-left: 2px solid rgba(100,0,0,.4);
+        font-size: .82rem; color: rgba(255,255,255,.6);
+        border-left: 2px solid #6b0000;
         padding-left: 12px; line-height: 1.6;
       }
-      .hiw-outcome strong { color: rgba(220,150,150,.75); }
+      .hiw-outcome strong { color: rgba(255,255,255,.85); }
       .hiw-nav { display: flex; gap: 10px; padding-top: 2px; }
       .hiw-btn {
         display: inline-flex; align-items: center; justify-content: center;
         padding: 5px 12px; background: transparent;
         border: 1px solid rgba(100,0,0,.4);
-        color: rgba(255,160,160,.7); font-size: 10px; font-weight: 700;
+        color: rgba(255,255,255,.75); font-size: 10px; font-weight: 700;
         letter-spacing: .12em; text-transform: uppercase;
         cursor: pointer; transition: all .2s; font-family: inherit;
         border-radius: 4px;
@@ -543,7 +543,7 @@
       .btn-submit svg { transition: transform .2s; }
       .btn-submit:hover svg { transform: translateX(3px); }
 
-      footer { text-align: center; padding: 24px 16px; font-size: 11px; color: rgba(255,160,160,.3); border-top: 1px solid rgba(100,0,0,.2); }
+      footer { text-align: center; padding: 24px 16px; font-size: 11px; color: rgba(255,255,255,.35); border-top: 1px solid rgba(100,0,0,.2); }
 
       @media (max-width: 700px) {
         .contact-layout { grid-template-columns: 1fr; gap: 36px; }
